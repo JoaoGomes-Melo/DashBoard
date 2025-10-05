@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div class="container">
+        <canvas id="myChart"></canvas>
+        <canvas id="myCharLine"></canvas>
+    </div>
+
+</body>
+
+</html>
+<script>
+    const ctx = document.getElementById('myChart');
+    const ctxline = document.getElementById('myCharLine');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio'],
+            datasets: [{
+                label: 'Temperatura Media',
+                data: [22, 24, 27, 23, 20, 18],
+                borderWidth: 2,
+                borderColor: '#36A2EB',
+                backgroundColor: '#9BD0F5',
+            }, {
+                label: 'Umidade media',
+                data: [90, 89, 93, 87, 88, 82],
+                borderWidth: 1,
+                borderColor: '#FF6384',
+                backgroundColor: '#FFB1C1'
+            }]
+        },
+
+
+
+
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            }
+        }
+    });
+
+    new Chart(ctxline, {
+        type: 'line',
+        data: {
+            labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio'],
+            datasets: [{
+                label: 'Temperatura Media',
+                data: [22, 24, 27, 23, 20, 18],
+                borderWidth: 3
+            }, {
+                label: 'Umidade media',
+                data: [90, 89, 93, 87, 88, 82],
+                borderWidth: 1
+            }]
+        },
+
+
+
+
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            }
+        }
+    });
+</script>
